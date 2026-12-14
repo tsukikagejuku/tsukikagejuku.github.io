@@ -82,6 +82,11 @@ details.vlist[open] > summary::after { content: "\25B2"; }
 .b-unl { color: var(--amber); border-color: var(--amber-border); }
 footer { text-align: center; color: var(--dim); font-size: 12px; padding: 24px 0 32px; }
 .hidden { display: none; }
+.fulltext { line-height: 1.8; }
+.fulltext p { margin: 0 0 10px; }
+.fulltext .fulltext-h { margin: 20px 0 8px; }
+.fulltext > .fulltext-h:first-child { margin-top: 4px; }
+details.item { scroll-margin-top: 76px; }
 </style></head><body>
 <header><h1>月影塾</h1>
 <div class="tag">柳生新陰流・疋田陰流の古武道（剣術・居合道）</div>
@@ -398,6 +403,28 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 24px 0
       if(t && t.tagName === 'DETAILS'){ t.open = true; }
     });
   });
+  // Anchor deep-link (e.g. from the Space to a members-page section):
+  // open the target item and every ancestor <details>, then scroll to it.
+  // Runs on load — including right after the password gate decrypts and
+  // rewrites the document (the URL hash survives document.write) — and
+  // again whenever the hash changes.
+  function openHash(){
+    if(!location.hash) return;
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); }
+    catch(e) { id = location.hash.slice(1); }
+    var t = document.getElementById(id);
+    if(!t) return;
+    var el = t;
+    while(el){
+      if(el.tagName === 'DETAILS'){ el.open = true; }
+      el = el.parentElement;
+    }
+    setTimeout(function(){ t.scrollIntoView({block: 'start'}); }, 50);
+    setTimeout(function(){ t.scrollIntoView({block: 'start'}); }, 350);
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
   var input = document.getElementById('q');
   if(!input) return;
   var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
