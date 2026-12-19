@@ -41,6 +41,9 @@ details.set > summary::after { content: "\25BC"; font-size: 12px; color: var(--d
 details.set[open] > summary::after { content: "\25B2"; }
 details.set > summary .count { margin-left: auto; font-size: 14px; font-weight: 700; color: var(--dim); white-space: nowrap; }
 .set-body { padding: 2px 12px 14px; }
+.group-note { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px 12px; margin: 6px 0 12px; }
+.group-note .sec-label { margin-top: 0; }
+.group-note a { color: var(--accent); overflow-wrap: anywhere; }
 h4.subg { font-size: 14px; font-weight: 700; color: var(--dim); letter-spacing: .08em; margin: 14px 4px 6px; }
 .kata-list { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .kata-list .item { border-bottom: 1px solid var(--border); }
@@ -444,7 +447,8 @@ details.item { scroll-margin-top: 76px; }
       if(el.tagName === 'DETAILS'){ el.open = !!q && match; }
     });
     sets.forEach(function(s){
-      var vis = anyVisibleItem(s);
+      var gn = s.querySelector('.group-note');
+      var vis = anyVisibleItem(s) || (!!q && !!gn && gn.textContent.indexOf(q) !== -1);
       s.classList.toggle('hidden', !!q && !vis);
       s.open = !!q && vis;
     });
